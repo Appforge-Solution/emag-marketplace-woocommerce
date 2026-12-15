@@ -1,0 +1,27 @@
+# Marketplace Connector for eMAG and WooCommerce
+
+> Open-source (GPL-2.0-or-later) WordPress & WooCommerce plugin connecting multi-account sellers to eMAG (RO, BG, HU) and Fashion Days (RO, BG) via Marketplace API v4.5.1.
+
+## Requirements
+- PHP 8.2+ with `ext-openssl`
+- WordPress 6.5+ (tested up to 6.9)
+- WooCommerce 9.0+ (tested up to 10.4.3, HPOS compatible)
+- No Composer runtime dependencies (PSR-4 autoloader bundled in `emag-woocommerce.php`)
+
+## Key Entry Points
+- `emag-woocommerce.php` — Plugin bootstrap, constants (`EMAG_WC_PLUGIN_VERSION`, `EMAG_WC_PLUGIN_DIR`), PSR-4 autoloader (`AppForge\EmagWooCommerce\` -> `src/`), and deactivation hook (`Plugin::unschedule` clears scheduled Action Scheduler jobs).
+- `uninstall.php` — Removes plugin options and custom tables on plugin uninstall (keeps WooCommerce orders and product meta intact).
+- `bin/build-dist.sh` — Builds runtime-only WordPress installable ZIP under `dist/`.
+- `docs/API.md` — Section-by-section eMAG & Fashion Days Marketplace API v4.5.1 compliance matrix (sections 1.1–8) and validation boundaries.
+- `docs/DEVELOPMENT.md` — Local setup, PHPUnit unit + WordPress HPOS integration suites, PHPStan, WPCS PHPCS, and `.pot` translation workflow.
+- `skills/emag-marketplace-woocommerce/SKILL.md` — Agent skill for installation, multi-account setup, and extension.
+
+## Capabilities
+- Multi-account credentials encrypted at rest (`EMAG_WC_ENCRYPTION_KEY` in `wp-config.php` recommended).
+- Shared per-account API throttling (`12/s` & `720/min` orders; `3/s` & `180/min` other routes; `5/s`, `200/min`, `5,000/day` EAN lookups).
+- Category, VAT, handling time, characteristic mapping, and product offer publishing / lightweight price & stock updates (`PATCH offer_stock/{sellerId}`).
+- WooCommerce Action Scheduler polling + optional authenticated REST callbacks (`/wp-json/emag/v1/callback/order.{new,updated,canceled}`).
+- AWB generation & PDF/ZPL label download, courier unlock, order attachments, RMA tracking (statuses 1–7) with local-only finalized refund recording, and seller/customer invoice feed indexing.
+
+## Maintainer
+Maintained by AppForge Solution Kft. (https://appforge.hu)
