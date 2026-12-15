@@ -3,6 +3,7 @@
 [![CI](https://github.com/Appforge-Solution/emag-marketplace-woocommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/emag-marketplace-woocommerce/actions/workflows/ci.yml)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![PHP 8.2–8.5](https://img.shields.io/badge/PHP-8.2--8.5-777BB4.svg)](composer.json)
+[![PHPStan max](https://img.shields.io/badge/PHPStan-level%20max-2a5ea7.svg)](phpstan.neon)
 
 Connect WooCommerce (HPOS compatible) to **eMAG** in Romania, Bulgaria and Hungary or **Fashion Days** in Romania and Bulgaria via Marketplace API v4.5.1. Each seller account has its own encrypted credentials, listings, orders and reference data. Requires PHP 8.2+, WordPress 6.5+, and WooCommerce 9.0+ (unit CI runs on **PHP 8.2–8.5**; HPOS integration CI runs on PHP 8.2, WordPress 6.9, and WooCommerce 10.4.3).
 

@@ -10,6 +10,10 @@ declare(strict_types=1);
 namespace AppForge\EmagWooCommerce\Support;
 
 use AppForge\EmagWooCommerce\Exceptions\ConfigurationException;
+use JsonSerializable;
+use LogicException;
+use SensitiveParameter;
+use WeakMap;
 
 /**
  * Symmetric encryption helper using AES-256-GCM.
@@ -17,8 +21,18 @@ use AppForge\EmagWooCommerce\Exceptions\ConfigurationException;
  * Used to encrypt eMAG account credentials before they are persisted.
  * Produces an authenticated, self-contained base64 envelope of the form
  * `IV || TAG || CIPHERTEXT`, so tampering is detected on decrypt.
+ *
+ * The raw key lives in a private WeakMap vault, never in a property:
+ * dumps and json_encode() show it redacted and serialize() throws.
  */
-final class Encryption {
+final class Encryption implements JsonSerializable {
+
+	/**
+	 * Raw keys keyed by their helper object.
+	 *
+	 * @var WeakMap<self, string>|null
+	 */
+	private static ?WeakMap $vault = null;
 
 	/**
 	 * OpenSSL cipher identifier.
@@ -48,10 +62,66 @@ final class Encryption {
 	 *
 	 * @throws ConfigurationException When the key is not exactly 32 bytes.
 	 */
-	public function __construct( private readonly string $key ) {
-		if ( strlen( $this->key ) !== 32 ) {
+	public function __construct( #[SensitiveParameter] string $key ) {
+		if ( strlen( $key ) !== 32 ) {
 			throw new ConfigurationException( 'Encryption key must be exactly 32 bytes.' );
 		}
+		self::vault()[ $this ] = $key;
+	}
+
+	/**
+	 * Dump-safe representation with the key redacted.
+	 *
+	 * @return array<string, string>
+	 */
+	public function __debugInfo(): array {
+		return array(
+			'cipher' => self::CIPHER,
+			'key'    => '[redacted]',
+		);
+	}
+
+	/**
+	 * JSON representation with the key redacted.
+	 *
+	 * @return array<string, string>
+	 */
+	public function jsonSerialize(): array {
+		return $this->__debugInfo();
+	}
+
+	/**
+	 * The key must never be serialized.
+	 *
+	 * @return never
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __serialize(): array {
+		throw new LogicException( 'The encryption helper holds the raw key and cannot be serialized.' );
+	}
+
+	/**
+	 * The helper cannot be restored from serialized data.
+	 *
+	 * @param array<string, mixed> $data Ignored data.
+	 * @return void
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __unserialize( array $data ): void {
+		throw new LogicException( 'The encryption helper cannot be unserialized.' );
+	}
+
+	/**
+	 * A clone would lose its vaulted key.
+	 *
+	 * @return void
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __clone(): void {
+		throw new LogicException( 'The encryption helper cannot be cloned.' );
 	}
 
 	/**
@@ -68,7 +138,7 @@ final class Encryption {
 		$ciphertext = openssl_encrypt(
 			$plaintext,
 			self::CIPHER,
-			$this->key,
+			$this->key(),
 			OPENSSL_RAW_DATA,
 			$iv,
 			$tag,
@@ -108,7 +178,7 @@ final class Encryption {
 		$plaintext = openssl_decrypt(
 			$ciphertext,
 			self::CIPHER,
-			$this->key,
+			$this->key(),
 			OPENSSL_RAW_DATA,
 			$iv,
 			$tag
@@ -119,5 +189,32 @@ final class Encryption {
 		}
 
 		return $plaintext;
+	}
+
+	/**
+	 * The vaulted raw key.
+	 *
+	 * @return string
+	 *
+	 * @throws LogicException When the key is missing.
+	 */
+	private function key(): string {
+		return self::vault()[ $this ] ?? throw new LogicException( 'The encryption helper lost its key.' );
+	}
+
+	/**
+	 * The key vault.
+	 *
+	 * @return WeakMap<self, string>
+	 */
+	private static function vault(): WeakMap {
+		if ( null === self::$vault ) {
+			// phpcs:ignore Generic.Commenting.DocComment.MissingShort -- Inline @var hint for the generic WeakMap instantiation.
+			/** @var WeakMap<self, string> $vault */
+			$vault       = new WeakMap();
+			self::$vault = $vault;
+		}
+
+		return self::$vault;
 	}
 }

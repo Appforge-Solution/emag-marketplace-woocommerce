@@ -12,3 +12,5 @@
 /.vscode/
 /tests/Integration/tmp/
 emag-doksi.docx
+.env
+.env.*

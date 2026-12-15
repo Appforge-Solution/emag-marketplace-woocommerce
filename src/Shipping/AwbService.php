@@ -63,16 +63,17 @@ class AwbService {
 	/**
 	 * Generate an AWB for a WC order.
 	 *
-	 * @param int         $wc_order_id         WC order id.
-	 * @param int         $courier_account_id  Courier account to use.
-	 * @param string|null $cod        Confirmed cash to collect for unpaid COD orders.
+	 * @param int                   $wc_order_id         WC order id.
+	 * @param int                   $courier_account_id  Courier account to use.
+	 * @param int|float|string|null $cod Confirmed cash to collect for unpaid COD orders
+	 *                                  (`19990`, `49.90` or a numeric string such as "49.90").
 	 *
 	 * @return AwbResult
 	 *
 	 * @throws RuntimeException When order / order-map / account / shipping data is missing.
 	 * @throws ApiException     When the shipping address cannot be matched to an eMAG locality, or the remote call fails.
 	 */
-	public function createForWcOrder( int $wc_order_id, int $courier_account_id, ?string $cod = null ): AwbResult {
+	public function createForWcOrder( int $wc_order_id, int $courier_account_id, int|float|string|null $cod = null ): AwbResult {
 
 		$order = null;
 		if ( function_exists( 'wc_get_order' ) ) {
@@ -129,11 +130,9 @@ class AwbService {
 		if ( ! $pickup || strlen( $name ) < 3 || strlen( $street ) < 3 || ! preg_match( '/^\+?[0-9]{8,11}$/D', (string) $phone ) ) {
 			throw new ApiException( 'Check pickup and shipping contact details before issuing the label.' );
 		}
-		$collect = 1 === (int) filter_var( $order->get_meta( '_emag_payment_mode_id' ), FILTER_VALIDATE_INT ) && ! $order->get_meta( '_emag_payment_status' );
-		if ( $collect && ( ! is_numeric( $cod ) || (float) $cod <= 0 || (float) $cod > 999999999 ) ) {
-			throw new ApiException( 'Confirm the cash on delivery amount.' );
-		}
-		$payload = array(
+		$collect    = 1 === (int) filter_var( $order->get_meta( '_emag_payment_mode_id' ), FILTER_VALIDATE_INT ) && ! $order->get_meta( '_emag_payment_status' );
+		$cod_amount = $collect ? self::codAmount( $cod, $order->get_currency() ) : 0;
+		$payload    = array(
 			'order_id'           => $emag_order_id,
 			'courier_account_id' => $courier_account_id,
 			'sender'             => array( 'address_id' => (string) $pickup ),
@@ -148,10 +147,10 @@ class AwbService {
 			'is_oversize'        => 0,
 			'parcel_number'      => (int) ( Package::TYPE_PARCEL === $package->type ),
 			'envelope_number'    => (int) ( Package::TYPE_ENVELOPE === $package->type ),
-			'cod'                => $collect ? (float) $cod : 0,
+			'cod'                => $cod_amount,
 			'currency'           => $order->get_currency(),
 		);
-		$locker  = $order->get_meta( '_emag_locker_id' );
+		$locker     = $order->get_meta( '_emag_locker_id' );
 		if ( is_string( $locker ) && '' !== $locker ) {
 			$payload['locker_id'] = $locker;
 		}
@@ -198,5 +197,58 @@ class AwbService {
 		$order->save();
 
 		return new AwbResult( $awb_id, $barcode, $url, $label, $status );
+	}
+
+	/**
+	 * Validate the confirmed cash-on-delivery amount without rounding it.
+	 *
+	 * Accepts an int, a float or a plain decimal string. The amount must be
+	 * finite, positive, at most 999 999 999 and exact in the order currency:
+	 * whole forints for HUF, at most two decimals otherwise. `49.999` or
+	 * `19990.5` HUF is refused rather than silently rounded.
+	 *
+	 * @param int|float|string|null $cod      Amount the courier collects.
+	 * @param string                $currency ISO 4217 order currency.
+	 * @return float
+	 *
+	 * @throws ApiException When the amount is missing, malformed or not exact.
+	 */
+	public static function codAmount( int|float|string|null $cod, string $currency ): float {
+		$decimals = 'HUF' === strtoupper( trim( $currency ) ) ? 0 : 2;
+
+		if ( is_string( $cod ) ) {
+			$cod = trim( $cod );
+			if ( ! preg_match( '/^(?:0|[1-9][0-9]{0,8})(?:\.([0-9]+))?$/D', $cod, $match ) || strlen( rtrim( $match[1] ?? '', '0' ) ) > $decimals ) {
+				throw new ApiException( 'Confirm the cash on delivery amount.' );
+			}
+			$cod = (float) $cod;
+		} elseif ( is_int( $cod ) ) {
+			$cod = (float) $cod;
+		} elseif ( null === $cod || ! is_finite( $cod ) || ! self::isExact( $cod, $decimals ) ) {
+			throw new ApiException( 'Confirm the cash on delivery amount.' );
+		}
+
+		if ( $cod <= 0 || $cod > 999999999 ) {
+			throw new ApiException( 'Confirm the cash on delivery amount.' );
+		}
+
+		return $cod;
+	}
+
+	/**
+	 * Whether the float has at most the given number of decimals exactly.
+	 *
+	 * @param float $amount   Amount to check.
+	 * @param int   $decimals Allowed decimals.
+	 * @return bool
+	 */
+	private static function isExact( float $amount, int $decimals ): bool {
+		for ( $places = 0; $places <= $decimals; $places++ ) {
+			if ( (float) sprintf( '%.' . $places . 'F', $amount ) === $amount ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

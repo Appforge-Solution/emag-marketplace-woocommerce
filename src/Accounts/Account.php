@@ -11,16 +11,31 @@ namespace AppForge\EmagWooCommerce\Accounts;
 
 use AppForge\EmagWooCommerce\Enums\Platform;
 use DateTimeImmutable;
+use JsonSerializable;
+use LogicException;
+use SensitiveParameter;
+use WeakMap;
 
 /**
  * Immutable snapshot of an eMAG / Fashion Days marketplace account.
  *
- * Persisted via {@see AccountRepository}. The `password` property
- * carries the plaintext credential in memory; the repository is
- * responsible for encrypting it before writing to the database and
- * decrypting it when hydrating.
+ * Persisted via {@see AccountRepository}. The plaintext password is
+ * kept in a private WeakMap vault, never in an object property, so
+ * var_dump(), print_r(), var_export(), Symfony VarDumper and
+ * json_encode() cannot expose it and serialize() throws. It stays
+ * readable as `$account->password`. The repository encrypts it before
+ * writing to the database and decrypts it when hydrating.
+ *
+ * @property-read string $password Plaintext API password.
  */
-final readonly class Account {
+final class Account implements JsonSerializable {
+
+	/**
+	 * Plaintext passwords keyed by their account object.
+	 *
+	 * @var WeakMap<self, string>|null
+	 */
+	private static ?WeakMap $vault = null;
 
 	/**
 	 * Construct an Account value object.
@@ -39,25 +54,127 @@ final readonly class Account {
 	 * @param DateTimeImmutable|null $updatedAt           Last-modified timestamp, or null for unsaved rows.
 	 */
 	public function __construct(
-		public ?int $id,
-		public string $name,
-		public Platform $platform,
-		public string $username,
-		public string $password,
+		public readonly ?int $id,
+		public readonly string $name,
+		public readonly Platform $platform,
+		public readonly string $username,
+		#[SensitiveParameter]
+		string $password,
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Readonly property name is part of the public DTO contract.
-		public bool $isActive,
+		public readonly bool $isActive,
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Readonly property name is part of the public DTO contract.
-		public ?int $defaultVatId,
+		public readonly ?int $defaultVatId,
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Readonly property name is part of the public DTO contract.
-		public int $defaultHandlingTime,
+		public readonly int $defaultHandlingTime,
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Readonly property name is part of the public DTO contract.
-		public ?string $sourceLanguage,
-		public string $timezone,
+		public readonly ?string $sourceLanguage,
+		public readonly string $timezone,
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Readonly property name is part of the public DTO contract.
-		public ?DateTimeImmutable $createdAt,
+		public readonly ?DateTimeImmutable $createdAt,
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- Readonly property name is part of the public DTO contract.
-		public ?DateTimeImmutable $updatedAt,
+		public readonly ?DateTimeImmutable $updatedAt,
 	) {
+		self::vault()[ $this ] = $password;
+	}
+
+	/**
+	 * Read the vaulted password as `$account->password`.
+	 *
+	 * @param string $name Property name.
+	 * @return string
+	 *
+	 * @throws LogicException For any other undefined property.
+	 */
+	public function __get( string $name ): string {
+		if ( 'password' === $name ) {
+			return self::vault()[ $this ] ?? throw new LogicException( 'The eMAG account lost its password.' );
+		}
+
+		throw new LogicException( 'Undefined account property: ' . $name ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Developer-facing message.
+	}
+
+	/**
+	 * Report the vaulted password as set.
+	 *
+	 * @param string $name Property name.
+	 * @return bool
+	 */
+	public function __isset( string $name ): bool {
+		return 'password' === $name;
+	}
+
+	/**
+	 * Accounts are immutable.
+	 *
+	 * @param string $name  Property name.
+	 * @param mixed  $value Ignored value.
+	 * @return never
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __set( string $name, mixed $value ): never {
+		throw new LogicException( 'eMAG accounts are immutable.' );
+	}
+
+	/**
+	 * Dump-safe representation with the password redacted.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function __debugInfo(): array {
+		// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Immutable account properties.
+		return array(
+			'id'       => $this->id,
+			'name'     => $this->name,
+			'platform' => $this->platform->value,
+			'username' => $this->username,
+			'password' => '[redacted]',
+			'isActive' => $this->isActive,
+		);
+		// phpcs:enable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+	}
+
+	/**
+	 * JSON representation with the password redacted.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function jsonSerialize(): array {
+		return $this->__debugInfo();
+	}
+
+	/**
+	 * Accounts hold a plaintext password and must never be serialized.
+	 *
+	 * @return never
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __serialize(): array {
+		throw new LogicException( 'eMAG accounts hold credentials and cannot be serialized.' );
+	}
+
+	/**
+	 * Accounts cannot be restored from serialized data.
+	 *
+	 * @param array<string, mixed> $data Ignored data.
+	 * @return void
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __unserialize( array $data ): void {
+		throw new LogicException( 'eMAG accounts cannot be unserialized.' );
+	}
+
+	/**
+	 * A clone would lose its vaulted password; use withId() or forConnectionTest().
+	 *
+	 * @return void
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __clone(): void {
+		throw new LogicException( 'eMAG accounts cannot be cloned.' );
 	}
 
 	/**
@@ -98,7 +215,7 @@ final readonly class Account {
 			$this->name,
 			$this->platform,
 			$this->username,
-			$this->password,
+			$this->__get( 'password' ),
 			$active,
 			$this->defaultVatId,
 			$this->defaultHandlingTime,
@@ -108,5 +225,21 @@ final readonly class Account {
 			$this->updatedAt
 		);
 		// phpcs:enable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+	}
+
+	/**
+	 * The password vault.
+	 *
+	 * @return WeakMap<self, string>
+	 */
+	private static function vault(): WeakMap {
+		if ( null === self::$vault ) {
+			// phpcs:ignore Generic.Commenting.DocComment.MissingShort -- Inline @var hint for the generic WeakMap instantiation.
+			/** @var WeakMap<self, string> $vault */
+			$vault       = new WeakMap();
+			self::$vault = $vault;
+		}
+
+		return self::$vault;
 	}
 }

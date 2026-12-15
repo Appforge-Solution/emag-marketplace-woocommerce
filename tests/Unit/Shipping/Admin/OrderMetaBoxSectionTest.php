@@ -123,7 +123,7 @@ final class OrderMetaBoxSectionTest extends TestCase
             public function __construct()
             {
             }
-            public function createForWcOrder(int $wc_order_id, int $courier_account_id, ?string $contact_type = null): AwbResult
+            public function createForWcOrder(int $wc_order_id, int $courier_account_id, int|float|string|null $contact_type = null): AwbResult
             {
                 $this->calls[] = [$wc_order_id, $courier_account_id];
                 return new AwbResult(999, 'BC', 'https://track', null, 'Pending');

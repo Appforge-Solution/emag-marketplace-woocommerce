@@ -18,6 +18,8 @@ use AppForge\EmagWooCommerce\Exceptions\RateLimitException;
 use AppForge\EmagWooCommerce\Http\HttpException;
 use AppForge\EmagWooCommerce\Http\HttpRequest;
 use AppForge\EmagWooCommerce\Support\LoggerInterface;
+use JsonSerializable;
+use LogicException;
 
 /**
  * Typed client around the eMAG Marketplace REST API.
@@ -31,7 +33,7 @@ use AppForge\EmagWooCommerce\Support\LoggerInterface;
  *
  * phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Accesses readonly Account DTO properties that are part of the Account public contract.
  */
-final class EmagApiClient {
+final class EmagApiClient implements JsonSerializable {
 
 	/**
 	 * Construct the client.
@@ -49,6 +51,51 @@ final class EmagApiClient {
 		private readonly Account $account,
 		private readonly string $plugin_version,
 	) {
+	}
+
+	/**
+	 * Dump-safe representation: the account shows its password redacted
+	 * and the Authorization header is never kept on the client.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function __debugInfo(): array {
+		return array(
+			'account'        => $this->account->__debugInfo(),
+			'plugin_version' => $this->plugin_version,
+		);
+	}
+
+	/**
+	 * JSON representation with credentials redacted.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function jsonSerialize(): array {
+		return $this->__debugInfo();
+	}
+
+	/**
+	 * Clients hold an account with credentials and must never be serialized.
+	 *
+	 * @return never
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __serialize(): array {
+		throw new LogicException( 'eMAG API clients hold credentials and cannot be serialized.' );
+	}
+
+	/**
+	 * Clients cannot be restored from serialized data.
+	 *
+	 * @param array<string, mixed> $data Ignored data.
+	 * @return void
+	 *
+	 * @throws LogicException Always.
+	 */
+	public function __unserialize( array $data ): void {
+		throw new LogicException( 'eMAG API clients cannot be unserialized.' );
 	}
 
 	/**
