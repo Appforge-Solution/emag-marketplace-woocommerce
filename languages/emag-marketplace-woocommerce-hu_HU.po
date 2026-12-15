@@ -1,0 +1,629 @@
+# Copyright (C) 2026 AppForge Solution Kft.
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: eMAG Marketplace Integration for WooCommerce 0.9.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Appforge-Solution/emag-marketplace-"
+"woocommerce/issues\n"
+"POT-Creation-Date: 2026-04-23T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-04-23 00:00+0000\n"
+"Last-Translator: AppForge Solution Kft.\n"
+"Language-Team: AppForge Solution Kft.\n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: bin/build-pot.php\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: emag-marketplace-woocommerce\n"
+
+#: src/Accounts/Admin/AccountsListTable.php:105
+msgid "Yes"
+msgstr "Igen"
+
+#: src/Accounts/Admin/AccountsListTable.php:105
+msgid "No"
+msgstr "Nem"
+
+#: src/Accounts/Admin/AccountsListTable.php:155
+msgid "Delete this account?"
+msgstr "Törli ezt a fiókot?"
+
+#: src/Accounts/Admin/AccountsListTable.php:156
+msgid "Test connection"
+msgstr "Kapcsolat tesztelése"
+
+#: src/Accounts/Admin/AccountsListTable.php:63
+msgid "Created"
+msgstr "Létrehozva"
+
+#: src/Accounts/Admin/AccountsPage.php:102
+#: src/Accounts/Admin/AccountsPage.php:103
+msgid "Accounts"
+msgstr "Fiókok"
+
+#: src/Accounts/Admin/AccountsPage.php:127
+msgid "eMAG Accounts"
+msgstr "eMAG fiókok"
+
+#: src/Accounts/Admin/AccountsPage.php:131
+msgid "Back to list"
+msgstr "Vissza a listához"
+
+#: src/Accounts/Admin/AccountsPage.php:144
+msgid "Add account"
+msgstr "Fiók hozzáadása"
+
+#: src/Accounts/Admin/AccountsPage.php:171
+msgid "Check the API password and source language."
+msgstr ""
+
+#: src/Accounts/Admin/AccountsPage.php:321
+#: src/Accounts/Admin/AccountsListTable.php:59
+msgid "Name"
+msgstr "Név"
+
+#: src/Accounts/Admin/AccountsPage.php:324
+#: src/Accounts/Admin/AccountsListTable.php:60
+msgid "Platform"
+msgstr "Platform"
+
+#: src/Accounts/Admin/AccountsPage.php:331
+#: src/Accounts/Admin/AccountsListTable.php:61
+msgid "Username"
+msgstr "Felhasználónév"
+
+#: src/Accounts/Admin/AccountsPage.php:334
+msgid "Password"
+msgstr "Jelszó"
+
+#: src/Accounts/Admin/AccountsPage.php:337
+msgid "leave blank to keep the existing password."
+msgstr "hagyja üresen a meglévő jelszó megtartásához."
+
+#: src/Accounts/Admin/AccountsPage.php:341
+#: src/Accounts/Admin/AccountsListTable.php:62
+msgid "Active"
+msgstr "Aktív"
+
+#: src/Accounts/Admin/AccountsPage.php:342
+msgid "Sync with this account"
+msgstr "Szinkronizálás ezzel a fiókkal"
+
+#: src/Accounts/Admin/AccountsPage.php:344
+msgid "Default VAT id"
+msgstr "Alapértelmezett ÁFA-azonosító"
+
+#: src/Accounts/Admin/AccountsPage.php:347
+msgid "Default handling time (days)"
+msgstr "Alapértelmezett feldolgozási idő (nap)"
+
+#: src/Accounts/Admin/AccountsPage.php:350
+msgid "Source language"
+msgstr "Forrásnyelv"
+
+#: src/Accounts/Admin/AccountsPage.php:353
+msgid "Timezone"
+msgstr "Időzóna"
+
+#: src/Accounts/Admin/AccountsPage.php:357
+msgid "Save account"
+msgstr "Fiók mentése"
+
+#: src/Accounts/Admin/AccountsPage.php:378
+msgid "Account saved."
+msgstr "Fiók mentve."
+
+#: src/Accounts/Admin/AccountsPage.php:379
+msgid "Account deleted."
+msgstr "Fiók törölve."
+
+#: src/Accounts/Admin/AccountsPage.php:380
+msgid "Connection test succeeded."
+msgstr "Kapcsolati teszt sikeres."
+
+#: src/Accounts/Admin/AccountsPage.php:381
+msgid "Connection test failed."
+msgstr "Kapcsolati teszt sikertelen."
+
+#: src/Accounts/Admin/AccountsPage.php:382
+msgid "Account operation failed."
+msgstr "A fiókművelet sikertelen."
+
+#: src/Accounts/Admin/AccountsPage.php:475
+msgid "Choose a supported marketplace."
+msgstr ""
+
+#: src/Admin/Menu.php:36 src/Admin/Menu.php:37 src/Admin/Menu.php:57
+msgid "eMAG Marketplace"
+msgstr "eMAG Marketplace"
+
+#: src/Admin/Menu.php:58
+msgid "Welcome. Configure your accounts from the Accounts submenu."
+msgstr ""
+
+#: src/Admin/ReferenceCachePage.php:101
+msgid "eMAG Reference cache"
+msgstr "eMAG referencia gyorsítótár"
+
+#: src/Admin/ReferenceCachePage.php:105
+msgid "No cached reference data yet."
+msgstr "Még nincs gyorsítótárazott referencia-adat."
+
+#: src/Admin/ReferenceCachePage.php:113
+msgid "Type"
+msgstr "Típus"
+
+#: src/Admin/ReferenceCachePage.php:114
+msgid "Key"
+msgstr "Kulcs"
+
+#: src/Admin/ReferenceCachePage.php:115
+msgid "Fetched at"
+msgstr "Lekérve"
+
+#: src/Admin/ReferenceCachePage.php:116
+msgid "Expires at"
+msgstr "Lejárat dátuma"
+
+#: src/Admin/ReferenceCachePage.php:194
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: src/Admin/ReferenceCachePage.php:214
+msgid "Refresh scheduled. The cache will be updated shortly."
+msgstr "Frissítés ütemezve. A gyorsítótár hamarosan frissül."
+
+#: src/Admin/ReferenceCachePage.php:80 src/Admin/ReferenceCachePage.php:81
+msgid "Reference cache"
+msgstr "Referencia gyorsítótár"
+
+#: src/Campaigns/Admin/ProposalBulkAction.php:124
+msgid "Propose listings to campaign"
+msgstr "Termékek ajánlása kampányba"
+
+#: src/Campaigns/Admin/ProposalBulkAction.php:132
+msgid "Campaign id"
+msgstr "Kampány-azonosító"
+
+#: src/Campaigns/Admin/ProposalBulkAction.php:134
+msgid "Campaign stock"
+msgstr ""
+
+#: src/Campaigns/Admin/ProposalBulkAction.php:136
+msgid "Sale price"
+msgstr "Akciós ár"
+
+#: src/Campaigns/Admin/ProposalBulkAction.php:139
+msgid "Propose"
+msgstr "Ajánlás"
+
+#: src/Campaigns/Admin/SmartDealsColumn.php:55
+msgid "Smart Deals"
+msgstr "Smart Deals"
+
+#: src/Campaigns/Admin/SmartDealsColumn.php:89
+msgid "Eligible"
+msgstr "Jogosult"
+
+#: src/Campaigns/Admin/SmartDealsColumn.php:90
+msgid "Not eligible"
+msgstr "Nem jogosult"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:120
+msgid "Add mapping"
+msgstr "Hozzárendelés hozzáadása"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:126
+msgid "WC term"
+msgstr "WC kifejezés"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:127
+msgid "eMAG category"
+msgstr "eMAG kategória"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:128
+msgid "Family type"
+msgstr "Családtípus"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:129
+#: src/Catalog/Admin/ProductTab.php:100 src/Admin/ReferenceCachePage.php:117
+msgid "Actions"
+msgstr "Műveletek"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:181
+#: src/Accounts/Admin/AccountsListTable.php:154
+msgid "Edit"
+msgstr "Szerkesztés"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:183
+msgid "Delete this mapping?"
+msgstr "Törli ezt a hozzárendelést?"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:184
+#: src/Accounts/Admin/AccountsListTable.php:155
+msgid "Delete"
+msgstr "Törlés"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:200
+msgid "Add category mapping"
+msgstr "Kategória-hozzárendelés hozzáadása"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:201
+msgid "Edit category mapping"
+msgstr "Kategória-hozzárendelés szerkesztése"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:216
+msgid "WC product category term id"
+msgstr "WC termékkategória azonosító"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:222
+msgid "eMAG category id"
+msgstr "eMAG kategória-azonosító"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:228
+msgid "Family type id (optional)"
+msgstr "Családtípus-azonosító (opcionális)"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:237
+msgid "Characteristic mapping JSON"
+msgstr "Tulajdonság-hozzárendelés JSON"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:241
+msgid ""
+"A JSON object keyed by eMAG characteristic id. Each value is a rule {type, "
+"key?, value?, taxonomy?, tag?}."
+msgstr ""
+"Egy JSON objektum, amelynek kulcsai eMAG tulajdonság-azonosítók. Minden "
+"érték egy szabály {type, key?, value?, taxonomy?, tag?}."
+
+#: src/Catalog/Admin/CategoryMappingPage.php:246
+msgid "Save mapping"
+msgstr "Hozzárendelés mentése"
+
+#: src/Catalog/Admin/CategoryMappingPage.php:66
+#: src/Catalog/Admin/CategoryMappingPage.php:67
+#: src/Catalog/Admin/CategoryMappingPage.php:111
+msgid "Category mapping"
+msgstr "Kategória-hozzárendelés"
+
+#: src/Catalog/Admin/ListingsListTable.php:100
+msgid "eMAG product"
+msgstr "eMAG termék"
+
+#: src/Catalog/Admin/ListingsListTable.php:101
+#: src/Catalog/Admin/ProductTab.php:96
+msgid "Sync status"
+msgstr "Szinkron státusz"
+
+#: src/Catalog/Admin/ListingsListTable.php:102
+#: src/Catalog/Admin/ProductTab.php:97
+msgid "Validation"
+msgstr "Érvényesítés"
+
+#: src/Catalog/Admin/ListingsListTable.php:103
+#: src/Catalog/Admin/ProductTab.php:98
+msgid "Last error"
+msgstr "Utolsó hiba"
+
+#: src/Catalog/Admin/ListingsListTable.php:104
+#: src/Catalog/Admin/ProductTab.php:99 src/Rma/Admin/RmaListTable.php:101
+msgid "Last synced"
+msgstr "Utoljára szinkronizálva"
+
+#: src/Catalog/Admin/ListingsListTable.php:118
+#: src/Catalog/Admin/ListingsListTable.php:285
+msgid "Force resync"
+msgstr "Kényszerített újraszinkronizálás"
+
+#: src/Catalog/Admin/ListingsListTable.php:119
+msgid "Propose to campaign"
+msgstr "Ajánlás kampányba"
+
+#: src/Catalog/Admin/ListingsListTable.php:136
+msgid "Bulk action"
+msgstr ""
+
+#: src/Catalog/Admin/ListingsListTable.php:140
+msgid "Apply"
+msgstr ""
+
+#: src/Catalog/Admin/ListingsListTable.php:290
+msgid "Clear error"
+msgstr "Hiba törlése"
+
+#: src/Catalog/Admin/ListingsListTable.php:97
+msgid "Product"
+msgstr "Termék"
+
+#: src/Catalog/Admin/ListingsListTable.php:99
+msgid "Variation"
+msgstr "Variáció"
+
+#: src/Catalog/Admin/ListingsPage.php:115
+msgid "eMAG Listings"
+msgstr "eMAG termékek"
+
+#: src/Catalog/Admin/ListingsPage.php:137
+#: src/Catalog/Admin/CategoryMappingPage.php:125
+#: src/Catalog/Admin/CategoryMappingPage.php:211
+#: src/Catalog/Admin/ListingsListTable.php:98
+#: src/Catalog/Admin/ProductTab.php:95 src/Admin/ReferenceCachePage.php:112
+#: src/Rma/Admin/RmaPage.php:110 src/Rma/Admin/RmaListTable.php:96
+msgid "Account"
+msgstr "Fiók"
+
+#: src/Catalog/Admin/ListingsPage.php:139
+#: src/Catalog/Admin/ListingsPage.php:150 src/Rma/Admin/RmaPage.php:112
+#: src/Rma/Admin/RmaPage.php:122
+msgid "All"
+msgstr "Mind"
+
+#: src/Catalog/Admin/ListingsPage.php:148 src/Rma/Admin/RmaPage.php:120
+#: src/Rma/Admin/RmaListTable.php:99
+msgid "Status"
+msgstr "Státusz"
+
+#: src/Catalog/Admin/ListingsPage.php:158 src/Rma/Admin/RmaPage.php:129
+msgid "Filter"
+msgstr "Szűrés"
+
+#: src/Catalog/Admin/ListingsPage.php:169
+#: src/Catalog/Admin/ListingsPage.php:187
+#: src/Catalog/Admin/ListingsPage.php:222
+#: src/Catalog/Admin/CategoryMappingPage.php:316
+#: src/Catalog/Admin/CategoryMappingPage.php:358
+#: src/Admin/ReferenceCachePage.php:157 src/Accounts/Admin/AccountsPage.php:402
+#: src/Rma/Admin/RmaPage.php:140 src/Rma/Admin/RmaPage.php:176
+msgid "You do not have permission to perform this action."
+msgstr "Nincs jogosultsága a művelet végrehajtásához."
+
+#: src/Catalog/Admin/ListingsPage.php:75 src/Catalog/Admin/ListingsPage.php:76
+msgid "Listings"
+msgstr "Termékek"
+
+#: src/Catalog/Admin/ListingsPage.php:90
+#: src/Catalog/Admin/CategoryMappingPage.php:81
+#: src/Admin/ReferenceCachePage.php:95 src/Admin/Menu.php:53
+#: src/Accounts/Admin/AccountsPage.php:117 src/Rma/Admin/RmaPage.php:67
+msgid "You do not have permission to access this page."
+msgstr "Nincs jogosultsága az oldal megnyitásához."
+
+#: src/Catalog/Admin/ProductTab.php:179
+msgid "Force sync"
+msgstr "Kényszerített szinkronizálás"
+
+#: src/Catalog/Admin/ProductTab.php:190
+msgid "Brand"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:191
+msgid "Part number (defaults to SKU)"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:192
+msgid "Barcodes (comma separated)"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:193
+msgid "Warranty in months"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:194
+msgid "Minimum price excluding VAT"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:195
+msgid "Maximum price excluding VAT"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:196
+msgid "Recommended price excluding VAT"
+msgstr ""
+
+#: src/Catalog/Admin/ProductTab.php:56
+msgid "eMAG"
+msgstr "eMAG"
+
+#: src/Catalog/Admin/ProductTab.php:92
+msgid "eMAG listing status"
+msgstr "eMAG termékstátusz"
+
+#: src/Invoicing/Admin/OrderMetaBoxSection.php:58
+msgid "Invoices"
+msgstr "Számlák"
+
+#: src/Invoicing/Admin/OrderMetaBoxSection.php:62
+msgid "Customer invoice"
+msgstr "Vevői számla"
+
+#: src/Invoicing/Admin/OrderMetaBoxSection.php:63
+msgid "Invoice"
+msgstr "Számla"
+
+#: src/Orders/Admin/MetaBox.php:114
+msgid "eMAG order id:"
+msgstr "eMAG rendelésazonosító:"
+
+#: src/Orders/Admin/MetaBox.php:115
+msgid "Account:"
+msgstr "Fiók:"
+
+#: src/Orders/Admin/MetaBox.php:116
+msgid "Status:"
+msgstr "Státusz:"
+
+#: src/Orders/Admin/MetaBox.php:118
+msgid "Payment:"
+msgstr "Fizetés:"
+
+#: src/Orders/Admin/MetaBox.php:121
+msgid "Cancellation reason:"
+msgstr "Lemondás oka:"
+
+#: src/Orders/Admin/MetaBox.php:125
+msgid "Vouchers"
+msgstr "Utalványok"
+
+#: src/Orders/Admin/MetaBox.php:139
+msgid "Courier accounts"
+msgstr "Futár fiókok"
+
+#: src/Orders/Admin/MetaBox.php:145
+msgid "Payload hash:"
+msgstr "Tartalom hash:"
+
+#: src/Orders/Admin/MetaBox.php:150
+msgid "Manage cancellations in Marketplace"
+msgstr ""
+
+#: src/Orders/Admin/MetaBox.php:176
+msgid "Manual acknowledge"
+msgstr "Kézi visszaigazolás"
+
+#: src/Orders/Admin/MetaBox.php:66
+msgid "eMAG marketplace order"
+msgstr "eMAG marketplace rendelés"
+
+#: src/Orders/Admin/MetaBox.php:87
+msgid "Order not available."
+msgstr "A rendelés nem érhető el."
+
+#: src/Orders/Admin/MetaBox.php:94
+msgid "Not an eMAG order."
+msgstr "Ez nem eMAG rendelés."
+
+#: src/Orders/Callback/CallbackController.php:84
+msgid "Invalid callback secret."
+msgstr "Érvénytelen visszahívási titok."
+
+#: src/Orders/StatusRegistrar.php:101
+msgid "eMAG — Returned <span class=\"count\">(%s)</span>"
+msgid_plural "eMAG — Returned <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Orders/StatusRegistrar.php:59 src/Orders/StatusRegistrar.php:116
+msgctxt "Order status"
+msgid "eMAG — New"
+msgstr "eMAG — Új"
+
+#: src/Orders/StatusRegistrar.php:65
+msgid "eMAG — New <span class=\"count\">(%s)</span>"
+msgid_plural "eMAG — New <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Orders/StatusRegistrar.php:71 src/Orders/StatusRegistrar.php:117
+msgctxt "Order status"
+msgid "eMAG — Acknowledged"
+msgstr "eMAG — Visszaigazolt"
+
+#: src/Orders/StatusRegistrar.php:77
+msgid "eMAG — Acknowledged <span class=\"count\">(%s)</span>"
+msgid_plural "eMAG — Acknowledged <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Orders/StatusRegistrar.php:83 src/Orders/StatusRegistrar.php:118
+msgctxt "Order status"
+msgid "eMAG — Prepared"
+msgstr "eMAG — Előkészített"
+
+#: src/Orders/StatusRegistrar.php:89
+msgid "eMAG — Prepared <span class=\"count\">(%s)</span>"
+msgid_plural "eMAG — Prepared <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Orders/StatusRegistrar.php:95 src/Orders/StatusRegistrar.php:119
+msgctxt "Order status"
+msgid "eMAG — Returned"
+msgstr "eMAG — Visszaküldött"
+
+#: src/Rma/Admin/RmaListTable.php:100
+msgid "WC refund"
+msgstr "WC visszatérítés"
+
+#: src/Rma/Admin/RmaListTable.php:188
+msgid "Force refresh"
+msgstr "Kényszerített frissítés"
+
+#: src/Rma/Admin/RmaListTable.php:97
+msgid "eMAG RMA id"
+msgstr "eMAG RMA azonosító"
+
+#: src/Rma/Admin/RmaListTable.php:98
+msgid "WC order"
+msgstr "WC rendelés"
+
+#: src/Rma/Admin/RmaPage.php:52 src/Rma/Admin/RmaPage.php:53
+msgid "RMA"
+msgstr "RMA"
+
+#: src/Rma/Admin/RmaPage.php:92
+msgid "eMAG RMA"
+msgstr "eMAG RMA"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:113
+msgid "Download PDF"
+msgstr "PDF letöltése"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:144
+msgid "Cash to collect in order currency"
+msgstr ""
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:146
+msgid "Courier account"
+msgstr "Futár fiók"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:149
+msgid "No courier accounts available"
+msgstr "Nincs elérhető futár fiók"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:159
+msgid "Generate AWB"
+msgstr "AWB létrehozása"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:169
+#: src/Shipping/Admin/OrderMetaBoxSection.php:218
+#: src/Campaigns/Admin/ProposalBulkAction.php:51
+#: src/Orders/Admin/MetaBox.php:196
+msgid "You are not allowed to perform this action."
+msgstr "Nincs jogosultsága a művelet végrehajtásához."
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:184
+msgid "Check the shipping details and courier eligibility before trying again."
+msgstr ""
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:193
+msgid "AWB generation failed. See the eMAG log for details."
+msgstr ""
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:228
+msgid "Invalid AWB download request."
+msgstr "Érvénytelen AWB letöltési kérés."
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:240
+msgid "AWB map not found."
+msgstr "AWB hozzárendelés nem található."
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:245
+msgid "Account not found."
+msgstr "A fiók nem található."
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:258
+msgid "Could not fetch AWB PDF."
+msgstr "Az AWB PDF nem tölthető le."
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:84
+msgid "Shipping / AWB"
+msgstr "Szállítás / AWB"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:97
+msgid "AWB id:"
+msgstr "AWB azonosító:"
+
+#: src/Shipping/Admin/OrderMetaBoxSection.php:99
+msgid "Track shipment"
+msgstr "Küldemény követése"
