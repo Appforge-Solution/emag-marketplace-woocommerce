@@ -80,13 +80,13 @@ final class CurlHttpClient implements HttpClient {
 		$body = curl_exec( $handle );
 		if ( false === $body ) {
 			$error = curl_error( $handle );
-			curl_close( $handle );
+			unset( $handle );
 			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception message is developer-facing diagnostics, never rendered as HTML.
 			throw new HttpException( 'HTTP transport error: ' . $error );
 		}
 
 		$status = (int) curl_getinfo( $handle, CURLINFO_RESPONSE_CODE );
-		curl_close( $handle );
+		unset( $handle );
 
 		return new HttpResponse( $status, $response_headers, (string) $body );
 	}

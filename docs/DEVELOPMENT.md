@@ -1,6 +1,6 @@
 # Development
 
-Use PHP 8.2–8.4 with Composer 2. Install the locked development dependencies and run the checks from the plugin root.
+Use PHP 8.2–8.5 with Composer 2. Install the locked development dependencies and run the checks from the plugin root.
 
 ```sh
 composer install

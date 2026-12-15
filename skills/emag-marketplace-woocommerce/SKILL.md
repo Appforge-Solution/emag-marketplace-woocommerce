@@ -11,9 +11,13 @@ Configure or extend `Appforge-Solution/emag-marketplace-woocommerce` (GPL-2.0-or
 
 1. Require PHP 8.2+, `ext-openssl`, WordPress 6.5+, WooCommerce 9.0+.
 2. Request API access from eMAG / Fashion Days Marketplace and allowlist the store server's outbound IP address.
-3. Before saving any seller credentials, define a stable 64-character hex encryption key in `wp-config.php`:
+3. Before saving any seller credentials, generate a 64-character hex encryption key **once** from the terminal:
+   ```sh
+   php -r 'echo bin2hex(random_bytes(32)), "\n";'
+   ```
+   Then persist that static hexadecimal string in `wp-config.php` (never call `random_bytes()` inside `wp-config.php`, or every request generates a different key and stored credentials cannot be decrypted):
    ```php
-   define( 'EMAG_WC_ENCRYPTION_KEY', bin2hex( random_bytes( 32 ) ) ); // generate once and persist safely
+   define( 'EMAG_WC_ENCRYPTION_KEY', 'paste-your-64-char-hex-key-here' );
    ```
    Never rotate `EMAG_WC_ENCRYPTION_KEY` without re-entering credentials, or stored passwords become unreadable.
 4. Build a clean runtime ZIP with `bash bin/build-dist.sh` (`dist/emag-marketplace-woocommerce-<version>.zip`) or upload via **Plugins -> Add Plugin -> Upload Plugin**. Composer is dev-only.

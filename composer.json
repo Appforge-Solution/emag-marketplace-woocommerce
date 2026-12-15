@@ -1,8 +1,20 @@
 {
     "name": "appforge/emag-marketplace-woocommerce",
-    "description": "eMAG Marketplace integration for WooCommerce (AppForge Solution Kft.)",
+    "description": "Open-source WooCommerce connector for eMAG (RO/BG/HU) and Fashion Days (RO/BG) Marketplace API v4.5.1 with HPOS support.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/Appforge-Solution/emag-marketplace-woocommerce",
+    "keywords": ["woocommerce", "wordpress-plugin", "emag", "emag-marketplace", "fashion-days", "hpos", "ecommerce"],
+    "authors": [
+        {
+            "name": "AppForge Solution Kft.",
+            "homepage": "https://appforge.hu"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Appforge-Solution/emag-marketplace-woocommerce/issues",
+        "source": "https://github.com/Appforge-Solution/emag-marketplace-woocommerce"
+    },
     "require": {
         "php": ">=8.2"
     },

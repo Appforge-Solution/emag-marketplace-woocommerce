@@ -1,6 +1,10 @@
 # Marketplace Connector for eMAG and WooCommerce
 
-Connect WooCommerce to eMAG in Romania, Bulgaria and Hungary or Fashion Days in Romania and Bulgaria. Each seller account has its own credentials, listings, orders and reference data.
+[![CI](https://github.com/Appforge-Solution/emag-marketplace-woocommerce/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/emag-marketplace-woocommerce/actions/workflows/ci.yml)
+[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
+[![PHP 8.2–8.5](https://img.shields.io/badge/PHP-8.2--8.5-777BB4.svg)](composer.json)
+
+Connect WooCommerce (HPOS compatible) to **eMAG** in Romania, Bulgaria and Hungary or **Fashion Days** in Romania and Bulgaria via Marketplace API v4.5.1. Each seller account has its own encrypted credentials, listings, orders and reference data. Requires PHP 8.2+, WordPress 6.5+, and WooCommerce 9.0+ (unit CI runs on **PHP 8.2–8.5**; HPOS integration CI runs on PHP 8.2, WordPress 6.9, and WooCommerce 10.4.3).
 
 ## Get started
 
@@ -32,4 +36,6 @@ npx skills add Appforge-Solution/emag-marketplace-woocommerce
 
 Released under [GPL-2.0-or-later](LICENSE). This is an independent integration.
 
-Maintained by AppForge Solution Kft. (https://appforge.hu)
+---
+
+<sub>Maintained by [AppForge Solution Kft.](https://appforge.hu) — custom e-commerce integrations, enterprise ERP, and production AI engineering in Budapest & the EU.</sub>

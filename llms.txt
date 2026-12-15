@@ -3,7 +3,7 @@
 > Open-source (GPL-2.0-or-later) WordPress & WooCommerce plugin connecting multi-account sellers to eMAG (RO, BG, HU) and Fashion Days (RO, BG) via Marketplace API v4.5.1.
 
 ## Requirements
-- PHP 8.2+ with `ext-openssl`
+- PHP 8.2–8.5 with `ext-openssl`
 - WordPress 6.5+ (tested up to 6.9)
 - WooCommerce 9.0+ (tested up to 10.4.3, HPOS compatible)
 - No Composer runtime dependencies (PSR-4 autoloader bundled in `emag-woocommerce.php`)
@@ -23,5 +23,8 @@
 - WooCommerce Action Scheduler polling + optional authenticated REST callbacks (`/wp-json/emag/v1/callback/order.{new,updated,canceled}`).
 - AWB generation & PDF/ZPL label download, courier unlock, order attachments, RMA tracking (statuses 1–7) with local-only finalized refund recording, and seller/customer invoice feed indexing.
 
+## Agent Skill
+- Install: `npx skills add Appforge-Solution/emag-marketplace-woocommerce`
+
 ## Maintainer
-Maintained by AppForge Solution Kft. (https://appforge.hu)
+Maintained by [AppForge Solution Kft.](https://appforge.hu)
