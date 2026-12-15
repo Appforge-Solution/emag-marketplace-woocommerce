@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wpml-config>
+    <custom-fields>
+        <custom-field action="ignore">_emag_account_id</custom-field>
+        <custom-field action="ignore">_emag_order_id</custom-field>
+        <custom-field action="ignore">_emag_status_code</custom-field>
+        <custom-field action="ignore">_emag_payment_mode_detailed</custom-field>
+        <custom-field action="ignore">_emag_vouchers</custom-field>
+        <custom-field action="ignore">_emag_courier_accounts_properties</custom-field>
+        <custom-field action="ignore">_emag_cancellation_reason</custom-field>
+        <custom-field action="ignore">_emag_raw_payload_hash</custom-field>
+        <custom-field action="ignore">_emag_awb_id</custom-field>
+        <custom-field action="ignore">_emag_tracking_url</custom-field>
+        <custom-field action="ignore">_emag_order_type</custom-field>
+        <custom-field action="ignore">_emag_payment_mode_id</custom-field>
+        <custom-field action="ignore">_emag_payment_status</custom-field>
+        <custom-field action="ignore">_emag_shipping_locality_id</custom-field>
+        <custom-field action="ignore">_emag_locker_id</custom-field>
+        <custom-field action="ignore">_emag_enforced_couriers</custom-field>
+        <custom-field action="ignore">_emag_rma_id</custom-field>
+    </custom-fields>
+</wpml-config>

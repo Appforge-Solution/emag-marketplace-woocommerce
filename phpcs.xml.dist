@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<ruleset name="emag-marketplace-woocommerce">
+    <description>PHP_CodeSniffer ruleset for eMAG WooCommerce plugin.</description>
+
+    <file>src</file>
+    <file>emag-woocommerce.php</file>
+    <file>uninstall.php</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <config name="minimum_supported_wp_version" value="6.5"/>
+    <config name="testVersion" value="8.2-"/>
+
+    <rule ref="WordPress-Extra">
+        <exclude name="WordPress.Files.FileName"/>
+        <exclude name="Universal.Files.SeparateFunctionsFromOO.Mixed"/>
+        <exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+    </rule>
+    <rule ref="WordPress-Docs"/>
+    <rule ref="PHPCompatibilityWP">
+        <!--
+            PHPCompatibility 9.x predates PHP 8.1 enums; it flags `$this`
+            inside enum methods as invalid even though the code targets
+            PHP 8.2+. Suppress the false positive for the Enums namespace.
+        -->
+        <exclude-pattern>src/Enums/*</exclude-pattern>
+        <!--
+            The Api/Resource namespace is an intentional, well-scoped use
+            of the soft-reserved `resource` keyword: it names the eMAG API
+            "resource" concept (category, vat, handling_time, …). PHP 8.2
+            still permits this as a namespace segment; the warning is noise.
+        -->
+        <exclude name="PHPCompatibility.Keywords.ForbiddenNamesAsDeclared.resourceFound"/>
+    </rule>
+
+    <!-- Re-apply PHPCompatibility to enum files WITHOUT the buggy sniff. -->
+    <rule ref="PHPCompatibilityWP">
+        <include-pattern>src/Enums/*</include-pattern>
+        <exclude name="PHPCompatibility.Variables.ForbiddenThisUseContexts.OutsideObjectContext"/>
+    </rule>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="emag-marketplace-woocommerce"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
