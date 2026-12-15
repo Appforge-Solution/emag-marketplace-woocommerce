@@ -1,0 +1,15 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "emag_id": 500001,
+            "order_id": 1001,
+            "request_status": 2,
+            "return_type": 3,
+            "return_reason": 1,
+            "type": 3
+        }
+    ]
+}

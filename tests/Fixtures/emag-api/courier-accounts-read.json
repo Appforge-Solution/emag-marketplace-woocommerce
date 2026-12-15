@@ -1,0 +1,29 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "account_id": 11,
+            "account_display_name": "FAN Courier",
+            "courier_account_type": 2,
+            "courier_account_properties": [
+                0,
+                2
+            ],
+            "pickup_country_code": "RO",
+            "status": 1
+        },
+        {
+            "account_id": 12,
+            "account_display_name": "Cargus",
+            "courier_account_type": 2,
+            "courier_account_properties": [
+                0,
+                2
+            ],
+            "pickup_country_code": "RO",
+            "status": 1
+        }
+    ]
+}

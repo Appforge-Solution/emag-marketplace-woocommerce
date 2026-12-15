@@ -1,0 +1,40 @@
+{
+    "id": 100,
+    "name": "Widget",
+    "description": "A lovely widget.",
+    "brand": "Acme",
+    "category_id": 506,
+    "ean": [
+        "5941234567890"
+    ],
+    "part_number": "SKU-1",
+    "url": "https://shop.test/widget",
+    "characteristics": [
+        {
+            "id": 1,
+            "value": "Acme"
+        }
+    ],
+    "images": [
+        {
+            "display_type": 1,
+            "url": "https://shop.test/img/1.jpg"
+        }
+    ],
+    "sale_price": 99.99,
+    "vat_id": 1,
+    "stock": [
+        {
+            "warehouse_id": 1,
+            "value": 5
+        }
+    ],
+    "handling_time": [
+        {
+            "warehouse_id": 1,
+            "value": 1
+        }
+    ],
+    "status": 1,
+    "warranty": 24
+}

@@ -1,0 +1,24 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "id": 101,
+            "part_number_key": "DABCDEFGH",
+            "validation_status": [
+                {"value": 9}
+            ],
+            "offer_validation_status": {
+                "value": 9
+            }
+        },
+        {
+            "id": 102,
+            "part_number_key": "DBBBBBBBB",
+            "validation_status": [
+                {"value": 4}
+            ]
+        }
+    ]
+}

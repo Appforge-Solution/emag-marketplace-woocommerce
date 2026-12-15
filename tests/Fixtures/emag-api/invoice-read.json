@@ -1,0 +1,16 @@
+{
+  "isError": false,
+  "messages": [],
+  "results": {
+    "total_results": 1,
+    "invoices": [
+      {
+        "number": "FC-700001",
+        "category": "FC",
+        "date": "2026-03-01",
+        "total_with_vat": 100,
+        "currency": "RON"
+      }
+    ]
+  }
+}

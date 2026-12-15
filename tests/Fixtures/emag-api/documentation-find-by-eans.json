@@ -1,0 +1,14 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "ean": "5941234567890",
+            "part_number_key": "DXYZ12345",
+            "product_name": "Sample product",
+            "category_id": 123,
+            "brand_name": "Sample"
+        }
+    ]
+}

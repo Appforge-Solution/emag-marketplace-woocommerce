@@ -1,0 +1,12 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "emag_id": 900001,
+            "status": "InTransit",
+            "tracking_url": "https://tracking.emag.ro/900001"
+        }
+    ]
+}

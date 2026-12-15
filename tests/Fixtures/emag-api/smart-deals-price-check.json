@@ -1,0 +1,13 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "product_id": 500001,
+            "target_price": 199.00,
+            "currency": "RON",
+            "eligible": true
+        }
+    ]
+}

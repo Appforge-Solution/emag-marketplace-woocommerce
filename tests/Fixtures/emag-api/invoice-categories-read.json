@@ -1,0 +1,14 @@
+{
+  "isError": false,
+  "messages": [],
+  "results": [
+    {
+      "category": "FC",
+      "name": "Commission"
+    },
+    {
+      "category": "TR",
+      "name": "Transport"
+    }
+  ]
+}

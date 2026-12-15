@@ -1,0 +1,23 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "address_id": "501",
+            "city": "Bucuresti",
+            "zipcode": "010011",
+            "country_code": "RO",
+            "address_type_id": 2,
+            "address": "Str. Exemplu 12"
+        },
+        {
+            "address_id": "502",
+            "city": "Cluj-Napoca",
+            "zipcode": "400100",
+            "country_code": "RO",
+            "address_type_id": 1,
+            "address": "Bd. Retur 34"
+        }
+    ]
+}

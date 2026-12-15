@@ -1,0 +1,14 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "emag_id": 900001,
+            "courier_account_id": 1,
+            "barcode": "EMG900001RO",
+            "tracking_url": "https://tracking.emag.ro/900001",
+            "status": "Pending"
+        }
+    ]
+}

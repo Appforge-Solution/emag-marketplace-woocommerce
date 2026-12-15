@@ -1,0 +1,17 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "vat_id": 1,
+            "name": "Standard",
+            "vat_rate": 19.0
+        },
+        {
+            "vat_id": 2,
+            "name": "Reduced",
+            "vat_rate": 5.0
+        }
+    ]
+}

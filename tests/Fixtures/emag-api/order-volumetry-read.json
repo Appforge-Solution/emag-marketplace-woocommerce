@@ -1,0 +1,20 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "order_id": 1001,
+            "type": 3,
+            "volumetric_data": [
+                {
+                    "product_id": 101,
+                    "weight": 1.2,
+                    "height": 10,
+                    "width": 20,
+                    "length": 30
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "noOfItems": 42,
+            "noOfPages": 5
+        }
+    ]
+}

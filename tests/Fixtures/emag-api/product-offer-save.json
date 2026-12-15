@@ -1,0 +1,12 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "id": 101,
+            "part_number_key": "DABCDEFGH",
+            "status": 1
+        }
+    ]
+}

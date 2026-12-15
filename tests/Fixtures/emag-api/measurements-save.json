@@ -1,0 +1,14 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "id": 123,
+            "length": 100,
+            "width": 50,
+            "height": 20,
+            "weight": 1500
+        }
+    ]
+}

@@ -1,0 +1,49 @@
+{
+    "id": 101,
+    "name": "Widget",
+    "description": "A lovely widget.",
+    "brand": "Acme",
+    "category_id": 506,
+    "ean": [
+        "5941234567891"
+    ],
+    "part_number": "SKU-1-RED",
+    "url": "https://shop.test/widget-red",
+    "family": {
+        "id": 100,
+        "family_type_id": 3,
+        "name": "family-100"
+    },
+    "characteristics": [
+        {
+            "id": 1,
+            "value": "red"
+        }
+    ],
+    "images": [
+        {
+            "display_type": 1,
+            "url": "https://shop.test/img/variation.jpg"
+        },
+        {
+            "display_type": 2,
+            "url": "https://shop.test/img/1.jpg"
+        }
+    ],
+    "sale_price": 109.99,
+    "vat_id": 1,
+    "stock": [
+        {
+            "warehouse_id": 1,
+            "value": 3
+        }
+    ],
+    "handling_time": [
+        {
+            "warehouse_id": 1,
+            "value": 1
+        }
+    ],
+    "status": 1,
+    "warranty": 0
+}

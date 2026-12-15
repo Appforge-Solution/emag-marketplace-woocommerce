@@ -1,0 +1,52 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "id": 506,
+            "name": "Laptopuri",
+            "parent_id": 10,
+            "characteristics": [
+                {
+                    "id": 38,
+                    "name": "Culoare",
+                    "is_mandatory": true,
+                    "allow_new_value": false,
+                    "type_id": "1",
+                    "values": [
+                        "Negru",
+                        "Argintiu"
+                    ],
+                    "tags": [
+                        "visual"
+                    ]
+                }
+            ],
+            "family_types": [
+                {
+                    "id": 95,
+                    "name": "Laptop Family",
+                    "characteristics": [
+                        {
+                            "characteristic_id": 38
+                        }
+                    ]
+                }
+            ],
+            "is_allowed": 1,
+            "is_ean_mandatory": true,
+            "is_warranty_mandatory": true
+        },
+        {
+            "id": 10,
+            "name": "Electronice",
+            "parent_id": null,
+            "characteristics": [],
+            "family_types": [],
+            "is_allowed": 1,
+            "is_ean_mandatory": false,
+            "is_warranty_mandatory": false
+        }
+    ]
+}

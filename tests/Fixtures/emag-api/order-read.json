@@ -1,0 +1,36 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "id": 1001,
+            "status": 1,
+            "payment_mode_id": 1,
+            "payment_mode": "COD",
+            "detailed_payment_method": "cash",
+            "currency": "RON",
+            "date": "2026-04-23 12:00:00",
+            "products": [
+                {
+                    "id": 50,
+                    "product_id": 101,
+                    "part_number": "SKU-1",
+                    "name": "Widget",
+                    "quantity": 2,
+                    "sale_price": 99.99,
+                    "vat": 0.19,
+                    "currency": "RON",
+                    "status": 1
+                }
+            ],
+            "type": 3
+        },
+        {
+            "id": 1002,
+            "status": 2,
+            "products": [],
+            "type": 3
+        }
+    ]
+}

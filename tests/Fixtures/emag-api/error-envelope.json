@@ -1,0 +1,6 @@
+{
+    "isError": true,
+    "messages": ["Boom"],
+    "errors": [{"code": "bad"}],
+    "results": []
+}

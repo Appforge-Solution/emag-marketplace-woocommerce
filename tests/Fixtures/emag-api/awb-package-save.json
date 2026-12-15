@@ -1,0 +1,14 @@
+{
+  "isError": false,
+  "messages": [],
+  "results": [
+    {
+      "label": "M",
+      "weight": 1.5,
+      "width": 3,
+      "height": 2,
+      "length": 1,
+      "is_default": true
+    }
+  ]
+}

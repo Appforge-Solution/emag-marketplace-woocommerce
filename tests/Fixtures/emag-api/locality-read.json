@@ -1,0 +1,21 @@
+{
+    "isError": false,
+    "messages": [],
+    "errors": [],
+    "results": [
+        {
+            "name": "Bucuresti Sector 1",
+            "country_code": "RO",
+            "zipcode": "010011",
+            "emag_id": 100,
+            "region2": "Bucuresti"
+        },
+        {
+            "name": "Cluj-Napoca",
+            "country_code": "RO",
+            "zipcode": null,
+            "emag_id": 200,
+            "region2": "Cluj"
+        }
+    ]
+}
